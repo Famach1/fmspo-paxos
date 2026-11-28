@@ -1,0 +1,38 @@
+TLC2 Version 2026.11.28.004411 (rev: 40a7882)
+Running breadth-first search Model-Checking with fp 95 and seed -1691485649843648664 with 8 workers on 12 cores with 7282MB heap and 64MB offheap memory [pid: 18372] (Windows 11 10.0 amd64, Eclipse Adoptium 21.0.12.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\tla\MC.tla
+Parsing file C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\tla\Paxos.tla
+Parsing file C:\Users\Ilay-\AppData\Local\Temp\tlc-9831014411600937248\TLC.tla (jar:file:/C:/Users/Ilay-/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/37998be9-503a-4b6f-b94a-fb2e87fd2d30/835a5141-bce3-46a0-8eb2-4cc11d5cd7ce/scratch-2026-11-28-d8230e/paxos/tools/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file C:\Users\Ilay-\AppData\Local\Temp\tlc-9831014411600937248\_TLCTrace.tla (jar:file:/C:/Users/Ilay-/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/37998be9-503a-4b6f-b94a-fb2e87fd2d30/835a5141-bce3-46a0-8eb2-4cc11d5cd7ce/scratch-2026-11-28-d8230e/paxos/tools/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file C:\Users\Ilay-\AppData\Local\Temp\tlc-9831014411600937248\Integers.tla (jar:file:/C:/Users/Ilay-/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/37998be9-503a-4b6f-b94a-fb2e87fd2d30/835a5141-bce3-46a0-8eb2-4cc11d5cd7ce/scratch-2026-11-28-d8230e/paxos/tools/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Parsing file C:\Users\Ilay-\AppData\Local\Temp\tlc-9831014411600937248\FiniteSets.tla (jar:file:/C:/Users/Ilay-/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/37998be9-503a-4b6f-b94a-fb2e87fd2d30/835a5141-bce3-46a0-8eb2-4cc11d5cd7ce/scratch-2026-11-28-d8230e/paxos/tools/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file C:\Users\Ilay-\AppData\Local\Temp\tlc-9831014411600937248\Naturals.tla (jar:file:/C:/Users/Ilay-/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/37998be9-503a-4b6f-b94a-fb2e87fd2d30/835a5141-bce3-46a0-8eb2-4cc11d5cd7ce/scratch-2026-11-28-d8230e/paxos/tools/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file C:\Users\Ilay-\AppData\Local\Temp\tlc-9831014411600937248\Sequences.tla (jar:file:/C:/Users/Ilay-/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/37998be9-503a-4b6f-b94a-fb2e87fd2d30/835a5141-bce3-46a0-8eb2-4cc11d5cd7ce/scratch-2026-11-28-d8230e/paxos/tools/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file C:\Users\Ilay-\AppData\Local\Temp\tlc-9831014411600937248\TLCExt.tla (jar:file:/C:/Users/Ilay-/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/37998be9-503a-4b6f-b94a-fb2e87fd2d30/835a5141-bce3-46a0-8eb2-4cc11d5cd7ce/scratch-2026-11-28-d8230e/paxos/tools/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module Paxos
+Semantic processing of module TLC
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module MC
+Linting of module Paxos
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module MC
+Starting... (2026-11-28 12:02:44)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-11-28 12:02:44.
+Progress(14) at 2026-11-28 12:02:47: 326 504 states generated (326 504 s/min), 97 784 distinct states found (97 784 ds/min), 43 805 states left on queue.
+Progress(22) at 2026-11-28 12:03:47: 7 864 540 states generated (7 538 036 s/min), 1 893 053 distinct states found (1 795 269 ds/min), 355 099 states left on queue.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 1.9E-6
+  based on the actual fingerprints:  val = 2.1E-7
+14460165 states generated, 3122593 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 33.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 12 and the 95th percentile is 3).
+Finished in 01min 55s at (2026-11-28 12:04:39)

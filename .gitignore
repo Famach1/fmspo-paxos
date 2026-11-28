@@ -1,1 +1,4 @@
 build/
+tools/
+tla/states*/
+tla/*_TTrace_*

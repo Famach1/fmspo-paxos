@@ -1,0 +1,115 @@
+TLC2 Version 2026.11.28.004411 (rev: 40a7882)
+Running breadth-first search Model-Checking with fp 31 and seed 6190872856102165953 with 8 workers on 12 cores with 7282MB heap and 64MB offheap memory [pid: 17664] (Windows 11 10.0 amd64, Eclipse Adoptium 21.0.12.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\tla\MC.tla
+Parsing file C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\tla\Paxos.tla
+Parsing file C:\Users\Ilay-\AppData\Local\Temp\tlc-8574678116282680151\TLC.tla (jar:file:/C:/Users/Ilay-/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/37998be9-503a-4b6f-b94a-fb2e87fd2d30/835a5141-bce3-46a0-8eb2-4cc11d5cd7ce/scratch-2026-11-28-d8230e/paxos/tools/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file C:\Users\Ilay-\AppData\Local\Temp\tlc-8574678116282680151\_TLCTrace.tla (jar:file:/C:/Users/Ilay-/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/37998be9-503a-4b6f-b94a-fb2e87fd2d30/835a5141-bce3-46a0-8eb2-4cc11d5cd7ce/scratch-2026-11-28-d8230e/paxos/tools/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file C:\Users\Ilay-\AppData\Local\Temp\tlc-8574678116282680151\Integers.tla (jar:file:/C:/Users/Ilay-/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/37998be9-503a-4b6f-b94a-fb2e87fd2d30/835a5141-bce3-46a0-8eb2-4cc11d5cd7ce/scratch-2026-11-28-d8230e/paxos/tools/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Parsing file C:\Users\Ilay-\AppData\Local\Temp\tlc-8574678116282680151\FiniteSets.tla (jar:file:/C:/Users/Ilay-/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/37998be9-503a-4b6f-b94a-fb2e87fd2d30/835a5141-bce3-46a0-8eb2-4cc11d5cd7ce/scratch-2026-11-28-d8230e/paxos/tools/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file C:\Users\Ilay-\AppData\Local\Temp\tlc-8574678116282680151\Naturals.tla (jar:file:/C:/Users/Ilay-/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/37998be9-503a-4b6f-b94a-fb2e87fd2d30/835a5141-bce3-46a0-8eb2-4cc11d5cd7ce/scratch-2026-11-28-d8230e/paxos/tools/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file C:\Users\Ilay-\AppData\Local\Temp\tlc-8574678116282680151\Sequences.tla (jar:file:/C:/Users/Ilay-/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/37998be9-503a-4b6f-b94a-fb2e87fd2d30/835a5141-bce3-46a0-8eb2-4cc11d5cd7ce/scratch-2026-11-28-d8230e/paxos/tools/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file C:\Users\Ilay-\AppData\Local\Temp\tlc-8574678116282680151\TLCExt.tla (jar:file:/C:/Users/Ilay-/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/37998be9-503a-4b6f-b94a-fb2e87fd2d30/835a5141-bce3-46a0-8eb2-4cc11d5cd7ce/scratch-2026-11-28-d8230e/paxos/tools/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module Paxos
+Semantic processing of module TLC
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module MC
+Linting of module Paxos
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module MC
+Starting... (2026-11-28 12:02:19)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-11-28 12:02:19.
+Error: Invariant P2_OneValuePerBallot is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ maxVal = (a1 :> None @@ a2 :> None @@ a3 :> None)
+/\ maxVBal = (a1 :> 0 @@ a2 :> 0 @@ a3 :> 0)
+/\ msgs = {}
+/\ maxBal = (a1 :> 0 @@ a2 :> 0 @@ a3 :> 0)
+
+State 2: <Phase1a(p1,1) line 59, col 3 to line 62, col 42 of module Paxos>
+/\ maxVal = (a1 :> None @@ a2 :> None @@ a3 :> None)
+/\ maxVBal = (a1 :> 0 @@ a2 :> 0 @@ a3 :> 0)
+/\ msgs = {[type |-> "1a", bal |-> 1, from |-> p1]}
+/\ maxBal = (a1 :> 0 @@ a2 :> 0 @@ a3 :> 0)
+
+State 3: <Phase1a(p2,1) line 59, col 3 to line 62, col 42 of module Paxos>
+/\ maxVal = (a1 :> None @@ a2 :> None @@ a3 :> None)
+/\ maxVBal = (a1 :> 0 @@ a2 :> 0 @@ a3 :> 0)
+/\ msgs = { [type |-> "1a", bal |-> 1, from |-> p1],
+  [type |-> "1a", bal |-> 1, from |-> p2] }
+/\ maxBal = (a1 :> 0 @@ a2 :> 0 @@ a3 :> 0)
+
+State 4: <Phase1b(a1) line 68, col 3 to line 75, col 34 of module Paxos>
+/\ maxVal = (a1 :> None @@ a2 :> None @@ a3 :> None)
+/\ maxVBal = (a1 :> 0 @@ a2 :> 0 @@ a3 :> 0)
+/\ msgs = { [type |-> "1a", bal |-> 1, from |-> p1],
+  [type |-> "1a", bal |-> 1, from |-> p2],
+  [type |-> "1b", bal |-> 1, acc |-> a1, to |-> p1, mbal |-> 0, mval |-> None] }
+/\ maxBal = (a1 :> 1 @@ a2 :> 0 @@ a3 :> 0)
+
+State 5: <Phase1b(a1) line 68, col 3 to line 75, col 34 of module Paxos>
+/\ maxVal = (a1 :> None @@ a2 :> None @@ a3 :> None)
+/\ maxVBal = (a1 :> 0 @@ a2 :> 0 @@ a3 :> 0)
+/\ msgs = { [type |-> "1a", bal |-> 1, from |-> p1],
+  [type |-> "1a", bal |-> 1, from |-> p2],
+  [type |-> "1b", bal |-> 1, acc |-> a1, to |-> p1, mbal |-> 0, mval |-> None],
+  [type |-> "1b", bal |-> 1, acc |-> a1, to |-> p2, mbal |-> 0, mval |-> None] }
+/\ maxBal = (a1 :> 1 @@ a2 :> 0 @@ a3 :> 0)
+
+State 6: <Phase1b(a2) line 68, col 3 to line 75, col 34 of module Paxos>
+/\ maxVal = (a1 :> None @@ a2 :> None @@ a3 :> None)
+/\ maxVBal = (a1 :> 0 @@ a2 :> 0 @@ a3 :> 0)
+/\ msgs = { [type |-> "1a", bal |-> 1, from |-> p1],
+  [type |-> "1a", bal |-> 1, from |-> p2],
+  [type |-> "1b", bal |-> 1, acc |-> a1, to |-> p1, mbal |-> 0, mval |-> None],
+  [type |-> "1b", bal |-> 1, acc |-> a1, to |-> p2, mbal |-> 0, mval |-> None],
+  [type |-> "1b", bal |-> 1, acc |-> a2, to |-> p1, mbal |-> 0, mval |-> None] }
+/\ maxBal = (a1 :> 1 @@ a2 :> 1 @@ a3 :> 0)
+
+State 7: <Phase2a(p1,1) line 79, col 3 to line 91, col 42 of module Paxos>
+/\ maxVal = (a1 :> None @@ a2 :> None @@ a3 :> None)
+/\ maxVBal = (a1 :> 0 @@ a2 :> 0 @@ a3 :> 0)
+/\ msgs = { [type |-> "1a", bal |-> 1, from |-> p1],
+  [type |-> "1a", bal |-> 1, from |-> p2],
+  [type |-> "2a", bal |-> 1, from |-> p1, val |-> v1],
+  [type |-> "1b", bal |-> 1, acc |-> a1, to |-> p1, mbal |-> 0, mval |-> None],
+  [type |-> "1b", bal |-> 1, acc |-> a1, to |-> p2, mbal |-> 0, mval |-> None],
+  [type |-> "1b", bal |-> 1, acc |-> a2, to |-> p1, mbal |-> 0, mval |-> None] }
+/\ maxBal = (a1 :> 1 @@ a2 :> 1 @@ a3 :> 0)
+
+State 8: <Phase1b(a2) line 68, col 3 to line 75, col 34 of module Paxos>
+/\ maxVal = (a1 :> None @@ a2 :> None @@ a3 :> None)
+/\ maxVBal = (a1 :> 0 @@ a2 :> 0 @@ a3 :> 0)
+/\ msgs = { [type |-> "1a", bal |-> 1, from |-> p1],
+  [type |-> "1a", bal |-> 1, from |-> p2],
+  [type |-> "2a", bal |-> 1, from |-> p1, val |-> v1],
+  [type |-> "1b", bal |-> 1, acc |-> a1, to |-> p1, mbal |-> 0, mval |-> None],
+  [type |-> "1b", bal |-> 1, acc |-> a1, to |-> p2, mbal |-> 0, mval |-> None],
+  [type |-> "1b", bal |-> 1, acc |-> a2, to |-> p1, mbal |-> 0, mval |-> None],
+  [type |-> "1b", bal |-> 1, acc |-> a2, to |-> p2, mbal |-> 0, mval |-> None] }
+/\ maxBal = (a1 :> 1 @@ a2 :> 1 @@ a3 :> 0)
+
+State 9: <Phase2a(p2,1) line 79, col 3 to line 91, col 42 of module Paxos>
+/\ maxVal = (a1 :> None @@ a2 :> None @@ a3 :> None)
+/\ maxVBal = (a1 :> 0 @@ a2 :> 0 @@ a3 :> 0)
+/\ msgs = { [type |-> "1a", bal |-> 1, from |-> p1],
+  [type |-> "1a", bal |-> 1, from |-> p2],
+  [type |-> "2a", bal |-> 1, from |-> p1, val |-> v1],
+  [type |-> "2a", bal |-> 1, from |-> p2, val |-> v2],
+  [type |-> "1b", bal |-> 1, acc |-> a1, to |-> p1, mbal |-> 0, mval |-> None],
+  [type |-> "1b", bal |-> 1, acc |-> a1, to |-> p2, mbal |-> 0, mval |-> None],
+  [type |-> "1b", bal |-> 1, acc |-> a2, to |-> p1, mbal |-> 0, mval |-> None],
+  [type |-> "1b", bal |-> 1, acc |-> a2, to |-> p2, mbal |-> 0, mval |-> None] }
+/\ maxBal = (a1 :> 1 @@ a2 :> 1 @@ a3 :> 0)
+
+30360 states generated, 7931 distinct states found, 4775 states left on queue.
+The depth of the complete state graph search is 10.
+Finished in 01s at (2026-11-28 12:02:19)
+Trace exploration spec path: .\MC_TTrace_1795856538.tla
