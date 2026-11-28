@@ -1,0 +1,12 @@
+id;description;runs;chosen_rate;learned_rate;avg_steps;avg_steps_to_choice;sent;lost;duplicated;unsafe_runs;first_violation;verdict;time_ms
+N1;1 proposer, ideal network;1000;1.0000;1.0000;15.0720;9.4710;13820;0;0;0;-;as model;255
+N2;2 proposers, ideal network;1000;1.0000;1.0000;31.4620;9.4580;28477;0;0;0;-;as model;516
+B1;1 proposer, a3 crashed;1000;1.0000;1.0000;12.6500;10.0920;11436;0;0;0;-;as model;226
+B2;1 proposer, a2+a3 crashed (no quorum);1000;0.0000;0.0000;14.9500;0.0000;11950;0;0;0;-;as model;179
+B3;2 proposers, loss 0.3, dup 0.3, a3 crashed;1000;0.4690;0.2810;40.4040;23.0256;36097;10806;7516;0;-;as model;533
+S1;2 proposers, loss 0.2, dup 0.2, retry 0.1;1000;0.9410;0.8250;47.9340;18.9479;43164;8585;6830;0;-;as model;677
+X1;M1 shared ballot;1000;0.9340;0.8050;45.7780;18.3201;40637;8010;6515;0;-;as model;647
+X2;M2 ignore votes;1000;0.9410;0.7400;43.3430;18.9479;40709;8113;6416;563;1 P3 at step 35: chosen = {10,20};as model;627
+X3;M3 prepare >=;1000;0.9640;0.8510;50.1110;19.8413;45475;9124;7301;0;-;as model;706
+X4;M4 shared ballot + prepare >=;1000;0.9370;0.8550;50.2400;18.9765;46493;9252;7505;80;8 P2 at step 14: Accept(1) with values 20 and 10;as model;738
+X5;D1 count duplicate replies;1000;0.9590;0.9020;46.2750;18.2409;41956;8309;6616;22;18 P3 at step 26: chosen = {10,20};as model;658

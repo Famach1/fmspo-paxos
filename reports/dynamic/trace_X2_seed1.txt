@@ -1,0 +1,37 @@
+1 START p1 b=1 | a1:0 a2:0 a3:0
+2 DELIVER Prepare p1->a1 b=1 | a1:1 a2:0 a3:0
+3 DELIVER Prepare p1->a2 b=1 | a1:1 a2:1 a3:0
+4 DELIVER Prepare p1->a1 b=1 | a1:1 a2:1 a3:0
+5 DELIVER Prepare p1->a2 b=1 | a1:1 a2:1 a3:0
+6 DELIVER Promise a2->p1 b=1 | a1:1 a2:1 a3:0
+7 DELIVER Promise a1->p1 b=1 => PHASE2 Accept(1,10) | a1:1 a2:1 a3:0
+8 DELIVER Accept p1->a3 b=1 v=10 | a1:1 a2:1 a3:1/(1,10)
+9 DELIVER Accept p1->a2 b=1 v=10 => CHOSEN 10 | a1:1 a2:1/(1,10) a3:1/(1,10)
+10 DELIVER Accepted a2->p1 b=1 v=10 | a1:1 a2:1/(1,10) a3:1/(1,10)
+11 DELIVER Accepted a2->p1 b=1 v=10 | a1:1 a2:1/(1,10) a3:1/(1,10)
+12 DELIVER Accepted a3->p1 b=1 v=10 => LEARNED | a1:1 a2:1/(1,10) a3:1/(1,10)
+13 START p2 b=2 | a1:1 a2:1/(1,10) a3:1/(1,10)
+14 DELIVER Prepare p2->a1 b=2 | a1:2 a2:1/(1,10) a3:1/(1,10)
+15 START p2 b=4 | a1:2 a2:1/(1,10) a3:1/(1,10)
+16 DELIVER Prepare p2->a2 b=4 | a1:2 a2:4/(1,10) a3:1/(1,10)
+17 DELIVER Prepare p2->a3 b=2 | a1:2 a2:4/(1,10) a3:2/(1,10)
+18 DELIVER Promise a1->p2 b=2 | a1:2 a2:4/(1,10) a3:2/(1,10)
+19 DELIVER Promise a2->p2 b=4 prior=(1,10) | a1:2 a2:4/(1,10) a3:2/(1,10)
+20 DELIVER Prepare p2->a2 b=4 | a1:2 a2:4/(1,10) a3:2/(1,10)
+21 DELIVER Promise a3->p2 b=2 prior=(1,10) | a1:2 a2:4/(1,10) a3:2/(1,10)
+22 START p2 b=6 | a1:2 a2:4/(1,10) a3:2/(1,10)
+23 DELIVER Prepare p2->a3 b=6 | a1:2 a2:4/(1,10) a3:6/(1,10)
+24 DELIVER Prepare p2->a3 b=6 | a1:2 a2:4/(1,10) a3:6/(1,10)
+25 DELIVER Promise a3->p2 b=2 prior=(1,10) | a1:2 a2:4/(1,10) a3:6/(1,10)
+26 DELIVER Prepare p2->a1 b=4 | a1:4 a2:4/(1,10) a3:6/(1,10)
+27 DELIVER Promise a1->p2 b=4 | a1:4 a2:4/(1,10) a3:6/(1,10)
+28 START p2 b=8 | a1:4 a2:4/(1,10) a3:6/(1,10)
+29 DELIVER Prepare p2->a2 b=8 | a1:4 a2:8/(1,10) a3:6/(1,10)
+30 DELIVER Prepare p2->a3 b=8 | a1:4 a2:8/(1,10) a3:8/(1,10)
+31 DELIVER Prepare p2->a1 b=8 | a1:8 a2:8/(1,10) a3:8/(1,10)
+32 DELIVER Promise a2->p2 b=8 prior=(1,10) | a1:8 a2:8/(1,10) a3:8/(1,10)
+33 DELIVER Promise a1->p2 b=8 => PHASE2 Accept(8,20) | a1:8 a2:8/(1,10) a3:8/(1,10)
+34 DELIVER Accept p2->a2 b=8 v=20 | a1:8 a2:8/(8,20) a3:8/(1,10)
+35 DELIVER Accept p2->a1 b=8 v=20 => CHOSEN 20 | a1:8/(8,20) a2:8/(8,20) a3:8/(1,10)
+END steps=35 chosen=1 violations=1
+VIOLATION P3 at step 35: chosen = {10,20}

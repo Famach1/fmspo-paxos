@@ -1,0 +1,2 @@
+id;description;runs;chosen_rate;learned_rate;avg_steps;avg_steps_to_choice;sent;lost;duplicated;unsafe_runs;first_violation;verdict;time_ms
+B3;2 proposers, loss 0.3, dup 0.3, a3 crashed;1000000;0.4534;0.2826;40.2580;22.7948;35928541;10776947;7544396;0;-;as model;11926

@@ -1,0 +1,2 @@
+id;description;runs;chosen_rate;learned_rate;avg_steps;avg_steps_to_choice;sent;lost;duplicated;unsafe_runs;first_violation;verdict;time_ms
+X5;D1 count duplicate replies;1000000;0.9549;0.8959;46.4621;18.6253;42040471;8410792;6717950;18923;100027 P3 at step 18: chosen = {10,20};as model;15422

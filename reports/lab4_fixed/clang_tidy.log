@@ -1,0 +1,99 @@
+4807 warnings generated.
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\paxos.hpp:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\paxos.hpp:64:7: warning: an exception may be thrown in function 'Proposer' which should not throw exceptions [bugprone-exception-escape]
+   64 | class Proposer {
+      |       ^
+C:\Program Files\Microsoft Visual Studio\18\Insiders\VC\Tools\MSVC\14.51.36231\include\xmemory:108:5: note: frame #0: unhandled exception of type 'bad_array_new_length' may be thrown in function '_Throw_bad_array_new_length' here
+  108 |     _THROW(bad_array_new_length{});
+      |     ^
+C:\Program Files\Microsoft Visual Studio\18\Insiders\VC\Tools\MSVC\14.51.36231\include\yvals.h:484:21: note: expanded from macro '_THROW'
+  484 | #define _THROW(...) throw(__VA_ARGS__)
+      |                     ^
+C:\Program Files\Microsoft Visual Studio\18\Insiders\VC\Tools\MSVC\14.51.36231\include\xmemory:118:13: note: frame #1: function '_Get_size_of_n<32ULL>' calls function '_Throw_bad_array_new_length' here
+  118 |             _Throw_bad_array_new_length(); // multiply overflow
+      |             ^
+C:\Program Files\Microsoft Visual Studio\18\Insiders\VC\Tools\MSVC\14.51.36231\include\xmemory:994:68: note: frame #2: function 'allocate' calls function '_Get_size_of_n<32ULL>' here
+  994 |         return static_cast<_Ty*>(_STD _Allocate<_New_alignof<_Ty>>(_Get_size_of_n<sizeof(_Ty)>(_Count)));
+      |                                                                    ^
+C:\Program Files\Microsoft Visual Studio\18\Insiders\VC\Tools\MSVC\14.51.36231\include\xtree:356:29: note: frame #3: function '_Buyheadnode<std::allocator<std::_Tree_node<int, void *>>>' calls function 'allocate' here
+  356 |         const auto _Pnode = _Al.allocate(1);
+      |                             ^
+C:\Program Files\Microsoft Visual Studio\18\Insiders\VC\Tools\MSVC\14.51.36231\include\xtree:1968:27: note: frame #4: function '_Alloc_sentinel_and_proxy' calls function '_Buyheadnode<std::allocator<std::_Tree_node<int, void *>>>' here
+ 1968 |         _Scary->_Myhead = _Node::_Buyheadnode(_Getal());
+      |                           ^
+C:\Program Files\Microsoft Visual Studio\18\Insiders\VC\Tools\MSVC\14.51.36231\include\xtree:940:9: note: frame #5: function '_Tree' calls function '_Alloc_sentinel_and_proxy' here
+  940 |         _Alloc_sentinel_and_proxy();
+      |         ^
+C:\Program Files\Microsoft Visual Studio\18\Insiders\VC\Tools\MSVC\14.51.36231\include\set:142:25: note: frame #6: function 'set' calls function '_Tree' here
+  142 |     set(set&& _Right) : _Mybase(_STD move(_Right)) {}
+      |                         ^
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\paxos.hpp:64:7: note: frame #7: function 'Proposer' calls function 'set' here
+   64 | class Proposer {
+      |       ^
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\paxos.hpp:67:14: warning: 4 adjacent parameters of 'Proposer' of similar type ('int') are easily swapped by mistake [bugprone-easily-swappable-parameters]
+   67 |     Proposer(int id, int nProposers, int myValue, int maxRounds, Mutations m)
+      |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\paxos.hpp:67:18: note: the first parameter in the range is 'id'
+   67 |     Proposer(int id, int nProposers, int myValue, int maxRounds, Mutations m)
+      |                  ^~
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\paxos.hpp:67:55: note: the last parameter in the range is 'maxRounds'
+   67 |     Proposer(int id, int nProposers, int myValue, int maxRounds, Mutations m)
+      |                                                       ^~~~~~~~~
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\simulation.hpp:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\simulation.hpp:46:13: warning: 2 adjacent parameters of 'Network' of similar type ('double') are easily swapped by mistake [bugprone-easily-swappable-parameters]
+   46 |     Network(double loss, double dup) noexcept : drop_(loss), dupl_(dup) {}
+      |             ^~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\simulation.hpp:46:20: note: the first parameter in the range is 'loss'
+   46 |     Network(double loss, double dup) noexcept : drop_(loss), dupl_(dup) {}
+      |                    ^~~~
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\simulation.hpp:46:33: note: the last parameter in the range is 'dup'
+   46 |     Network(double loss, double dup) noexcept : drop_(loss), dupl_(dup) {}
+      |                                 ^~~
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\simulation.hpp:93:45: warning: 2 adjacent parameters of 'onAccepted' of convertible types are easily swapped by mistake [bugprone-easily-swappable-parameters]
+   93 |     void onAccepted(int acceptor, Ballot b, int v, long step) {
+      |                                             ^~~~~~~~~~~~~~~~
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\simulation.hpp:93:49: note: the first parameter in the range is 'v'
+   93 |     void onAccepted(int acceptor, Ballot b, int v, long step) {
+      |                                                 ^
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\simulation.hpp:93:57: note: the last parameter in the range is 'step'
+   93 |     void onAccepted(int acceptor, Ballot b, int v, long step) {
+      |                                                         ^~~~
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\simulation.hpp:93:52: note: 'int' and 'long' may be implicitly converted
+   93 |     void onAccepted(int acceptor, Ballot b, int v, long step) {
+      |                                                    ^
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\simulation.hpp:130:8: warning: an exception may be thrown in function 'Scenario' which should not throw exceptions [bugprone-exception-escape]
+  130 | struct Scenario {
+      |        ^
+C:\Program Files\Microsoft Visual Studio\18\Insiders\VC\Tools\MSVC\14.51.36231\include\xmemory:108:5: note: frame #0: unhandled exception of type 'bad_array_new_length' may be thrown in function '_Throw_bad_array_new_length' here
+  108 |     _THROW(bad_array_new_length{});
+      |     ^
+C:\Program Files\Microsoft Visual Studio\18\Insiders\VC\Tools\MSVC\14.51.36231\include\yvals.h:484:21: note: expanded from macro '_THROW'
+  484 | #define _THROW(...) throw(__VA_ARGS__)
+      |                     ^
+C:\Program Files\Microsoft Visual Studio\18\Insiders\VC\Tools\MSVC\14.51.36231\include\xmemory:118:13: note: frame #1: function '_Get_size_of_n<32ULL>' calls function '_Throw_bad_array_new_length' here
+  118 |             _Throw_bad_array_new_length(); // multiply overflow
+      |             ^
+C:\Program Files\Microsoft Visual Studio\18\Insiders\VC\Tools\MSVC\14.51.36231\include\xmemory:994:68: note: frame #2: function 'allocate' calls function '_Get_size_of_n<32ULL>' here
+  994 |         return static_cast<_Ty*>(_STD _Allocate<_New_alignof<_Ty>>(_Get_size_of_n<sizeof(_Ty)>(_Count)));
+      |                                                                    ^
+C:\Program Files\Microsoft Visual Studio\18\Insiders\VC\Tools\MSVC\14.51.36231\include\xtree:356:29: note: frame #3: function '_Buyheadnode<std::allocator<std::_Tree_node<int, void *>>>' calls function 'allocate' here
+  356 |         const auto _Pnode = _Al.allocate(1);
+      |                             ^
+C:\Program Files\Microsoft Visual Studio\18\Insiders\VC\Tools\MSVC\14.51.36231\include\xtree:1968:27: note: frame #4: function '_Alloc_sentinel_and_proxy' calls function '_Buyheadnode<std::allocator<std::_Tree_node<int, void *>>>' here
+ 1968 |         _Scary->_Myhead = _Node::_Buyheadnode(_Getal());
+      |                           ^
+C:\Program Files\Microsoft Visual Studio\18\Insiders\VC\Tools\MSVC\14.51.36231\include\xtree:940:9: note: frame #5: function '_Tree' calls function '_Alloc_sentinel_and_proxy' here
+  940 |         _Alloc_sentinel_and_proxy();
+      |         ^
+C:\Program Files\Microsoft Visual Studio\18\Insiders\VC\Tools\MSVC\14.51.36231\include\set:142:25: note: frame #6: function 'set' calls function '_Tree' here
+  142 |     set(set&& _Right) : _Mybase(_STD move(_Right)) {}
+      |                         ^
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\simulation.hpp:130:8: note: frame #7: function 'Scenario' calls function 'set' here
+  130 | struct Scenario {
+      |        ^
+Suppressed 4800 warnings (4800 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.

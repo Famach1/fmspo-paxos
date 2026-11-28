@@ -1,0 +1,16 @@
+1 START p2 b=1 | a1:0 a2:0 a3:0
+2 DELIVER Prepare p2->a2 b=1 | a1:0 a2:1 a3:0
+3 DELIVER Promise a2->p2 b=1 | a1:0 a2:1 a3:0
+4 DELIVER Prepare p2->a1 b=1 | a1:1 a2:1 a3:0
+5 START p1 b=1 | a1:1 a2:1 a3:0
+6 DELIVER Prepare p1->a2 b=1 | a1:1 a2:1 a3:0
+7 DELIVER Promise a1->p2 b=1 => PHASE2 Accept(1,20) | a1:1 a2:1 a3:0
+8 DELIVER Prepare p1->a1 b=1 | a1:1 a2:1 a3:0
+9 DELIVER Accept p2->a2 b=1 v=20 | a1:1 a2:1/(1,20) a3:0
+10 DELIVER Promise a2->p1 b=1 | a1:1 a2:1/(1,20) a3:0
+11 DELIVER Accepted a2->p2 b=1 v=20 | a1:1 a2:1/(1,20) a3:0
+12 DELIVER Accept p2->a1 b=1 v=20 => CHOSEN 20 | a1:1/(1,20) a2:1/(1,20) a3:0
+13 DELIVER Accepted a1->p2 b=1 v=20 => LEARNED | a1:1/(1,20) a2:1/(1,20) a3:0
+14 DELIVER Promise a1->p1 b=1 => PHASE2 Accept(1,10) | a1:1/(1,20) a2:1/(1,20) a3:0
+END steps=14 chosen=1 violations=1
+VIOLATION P2 at step 14: Accept(1) with values 20 and 10

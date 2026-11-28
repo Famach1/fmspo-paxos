@@ -1,0 +1,2 @@
+id;description;runs;chosen_rate;learned_rate;avg_steps;avg_steps_to_choice;sent;lost;duplicated;unsafe_runs;first_violation;verdict;time_ms
+S1;2 proposers, loss 0.2, dup 0.2, retry 0.1;1000000;0.9411;0.8309;47.9388;19.6864;43132559;8627655;6894019;0;-;as model;15348

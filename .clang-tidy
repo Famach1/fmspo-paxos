@@ -20,6 +20,8 @@ Checks: >
   -misc-use-internal-linkage,
   -misc-use-anonymous-namespace
 WarningsAsErrors: ''
-HeaderFilterRegex: 'src/.*'
+# ЛР № 4: исходный фильтр 'src/.*' не совпадал с путями Windows (обратная косая черта),
+# поэтому заголовки проекта не анализировались. Исправлено на независимый от разделителя.
+HeaderFilterRegex: '.*[/\\]src[/\\].*'
 FormatStyle: none
 ...

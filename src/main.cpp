@@ -1,73 +1,153 @@
-#include <cstddef>
+// ЛР № 4. Серии запусков сценариев динамического анализа.
+// Использование:
+//   paxos_sim [--scenario ID|all] [--runs N] [--seed S]
+//   paxos_sim --trace ID SEED FILE      (трасса одного запуска)
+#include <chrono>
 #include <cstdio>
 #include <exception>
+#include <fstream>
+#include <iomanip>
 #include <iostream>
 #include <optional>
-#include <random>
-#include <stdexcept>
+#include <span>
+#include <string>
 #include <tuple>
+#include <utility>
 #include <vector>
 
-// Номер попытки (ballot) - отдельный тип, чтобы его нельзя было перепутать
-// со значением (S2, R1/R3). Допустимые номера: n >= 1 (S8).
-struct Ballot {
-    int n = 0;
-    friend constexpr bool operator<(Ballot a, Ballot b) noexcept { return a.n < b.n; }
-    friend constexpr bool operator>(Ballot a, Ballot b) noexcept { return b < a; }
-    friend constexpr bool operator>=(Ballot a, Ballot b) noexcept { return !(a < b); }
-};
+#include "simulation.hpp"
 
-struct Accepted { Ballot ballot; int value = 0; };
-struct Promise  { bool ok = false; std::optional<Accepted> accepted; };   // S1
+namespace {
 
-class Acceptor {
-    Ballot maxBal_{};
-    std::optional<Accepted> acc_;
-public:
-    Promise onPrepare(Ballot n) noexcept {                                 // S3
-        if (n > maxBal_) { maxBal_ = n; return {true, acc_}; }
-        return {false, std::nullopt};
-    }
-    bool onAccept(Ballot n, int v) noexcept {                              // S3
-        if (n >= maxBal_) { maxBal_ = n; acc_ = Accepted{n, v}; return true; }
-        return false;
-    }
-};
+using paxos::Scenario;
 
-std::optional<int> propose(std::vector<Acceptor>& as, Ballot n, int myValue,
-                           std::mt19937& rng, double loss) {
-    if (n.n < 1) throw std::invalid_argument("ballot must be >= 1");                 // S8
-    if (!(loss >= 0.0) || !(loss <= 1.0)) throw std::invalid_argument("loss not in [0,1]"); // S9
-    std::bernoulli_distribution drop(loss);
-    const std::size_t quorum = (as.size() / 2) + 1;                        // S4, S5, S6
-    std::size_t promises = 0;
-    std::optional<Accepted> best;
-    for (auto& a : as) {
-        if (drop(rng)) continue;
-        const Promise p = a.onPrepare(n);
-        if (!p.ok) continue;
-        ++promises;
-        if (p.accepted && (!best || p.accepted->ballot > best->ballot)) best = p.accepted;
-    }
-    if (promises < quorum) return std::nullopt;
-    const int v = best ? best->value : myValue;
-    std::size_t accepts = 0;
-    for (auto& a : as)
-        if (!drop(rng) && a.onAccept(n, v)) ++accepts;
-    return accepts >= quorum ? std::optional<int>(v) : std::nullopt;
+std::vector<Scenario> scenarios() {
+    std::vector<Scenario> v;
+    // Нормальные
+    v.push_back({.id = "N1", .description = "1 proposer, ideal network", .proposers = 1,
+                 .maxRounds = 3, .expectChosenRate = 1.0});
+    v.push_back({.id = "N2", .description = "2 proposers, ideal network", .maxRounds = 3});
+    // Граничные
+    v.push_back({.id = "B1", .description = "1 proposer, a3 crashed", .proposers = 1,
+                 .crashed = {2}, .maxRounds = 3, .expectChosenRate = 1.0});
+    v.push_back({.id = "B2", .description = "1 proposer, a2+a3 crashed (no quorum)",
+                 .proposers = 1, .crashed = {1, 2}, .maxRounds = 3, .expectChosenRate = 0.0});
+    v.push_back({.id = "B3", .description = "2 proposers, loss 0.3, dup 0.3, a3 crashed",
+                 .crashed = {2}, .loss = 0.3, .dup = 0.3, .maxRounds = 4});
+    // Провоцирующий: высокая конкуренция и плохая сеть
+    v.push_back({.id = "S1", .description = "2 proposers, loss 0.2, dup 0.2, retry 0.1",
+                 .loss = 0.2, .dup = 0.2, .retryProb = 0.1, .maxRounds = 4});
+    // Контролируемые ошибочные модификации (сеть как в S1)
+    auto mutated = [&v](const char* id, const char* d, paxos::Mutations m, bool safe) {
+        v.push_back({.id = id, .description = d, .loss = 0.2, .dup = 0.2, .retryProb = 0.1,
+                     .maxRounds = 4, .mut = m, .expectSafe = safe});
+    };
+    mutated("X1", "M1 shared ballot", {.sharedBallot = true}, true);
+    mutated("X2", "M2 ignore votes", {.ignoreVotes = true}, false);
+    mutated("X3", "M3 prepare >=", {.prepareGe = true}, true);
+    mutated("X4", "M4 shared ballot + prepare >=", {.sharedBallot = true, .prepareGe = true}, false);
+    mutated("X5", "D1 count duplicate replies", {.countDuplicates = true}, false);
+    return v;
 }
 
-int main() {
+const Scenario* find(const std::vector<Scenario>& all, const std::string& id) noexcept {
+    for (const auto& s : all)
+        if (s.id == id) return &s;
+    return nullptr;
+}
+
+// Параметры серии - одна структура: число запусков и зерно нельзя перепутать (D5).
+struct SeriesParams {
+    int runs = 0;
+    unsigned seed0 = 1;
+};
+
+void series(const Scenario& sc, SeriesParams prm) {
+    const int runs = prm.runs;
+    int chosen = 0;
+    int learned = 0;
+    int unsafe = 0;
+    long stepsSum = 0;
+    long toChoiceSum = 0;
+    std::size_t sent = 0;
+    std::size_t lost = 0;
+    std::size_t dup = 0;
+    std::optional<unsigned> firstBad;  // D3: без сужения unsigned -> long
+    std::string firstMsg;
+    const auto t0 = std::chrono::steady_clock::now();
+    for (int i = 0; i < runs; ++i) {
+        const unsigned seed = prm.seed0 + static_cast<unsigned>(i);
+        paxos::Simulation sim(sc, seed, nullptr);
+        const auto r = sim.run();
+        chosen += r.chosen ? 1 : 0;
+        learned += r.learned ? 1 : 0;
+        stepsSum += r.steps;
+        if (r.stepsToChoice > 0) toChoiceSum += r.stepsToChoice;
+        sent += r.sent;
+        lost += r.lost;
+        dup += r.duplicated;
+        if (!r.violations.empty()) {
+            ++unsafe;
+            if (!firstBad) { firstBad = seed; firstMsg = r.violations.front(); }
+        }
+    }
+    const double ms =
+        std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count();
+    const double rate = static_cast<double>(chosen) / runs;
+    const bool safeOk = (unsafe == 0) == sc.expectSafe;
+    const bool liveOk = !sc.expectChosenRate || rate == *sc.expectChosenRate;
+    std::cout << std::fixed << std::setprecision(4) << sc.id << ';' << sc.description << ';' << runs
+              << ';' << rate << ';' << static_cast<double>(learned) / runs << ';'
+              << static_cast<double>(stepsSum) / runs << ';'
+              << (chosen > 0 ? static_cast<double>(toChoiceSum) / chosen : 0.0) << ';' << sent << ';'
+              << lost << ';' << dup << ';' << unsafe << ';'
+              << (firstBad ? std::to_string(*firstBad) + " " + firstMsg : "-") << ';'
+              << (safeOk && liveOk ? "as model" : "MISMATCH") << ';' << std::setprecision(0) << ms
+              << '\n';
+}
+
+int runMain(int argc, char** argv) {
+    // D4: span вместо арифметики указателей
+    const auto argvSpan = std::span(argv, static_cast<std::size_t>(argc)).subspan(1);
+    const std::vector<std::string> args(argvSpan.begin(), argvSpan.end());
+    const auto all = scenarios();
+    std::string which = "all";
+    int runs = 10000;
+    unsigned seed = 1;
+    for (std::size_t i = 0; i < args.size(); ++i) {
+        if (args.at(i) == "--scenario" && i + 1 < args.size()) {
+            which = args.at(++i);
+        } else if (args.at(i) == "--runs" && i + 1 < args.size()) {
+            runs = std::stoi(args.at(++i));
+        } else if (args.at(i) == "--seed" && i + 1 < args.size()) {
+            seed = static_cast<unsigned>(std::stoul(args.at(++i)));
+        } else if (args.at(i) == "--trace" && i + 3 < args.size()) {
+            const Scenario* sc = find(all, args.at(i + 1));
+            if (sc == nullptr) { std::cerr << "unknown scenario\n"; return 2; }
+            std::ofstream out(args.at(i + 3));
+            paxos::Simulation sim(*sc, static_cast<unsigned>(std::stoul(args.at(i + 2))), &out);
+            const auto r = sim.run();
+            std::cout << "trace written, steps=" << r.steps << " violations=" << r.violations.size()
+                      << '\n';
+            return 0;
+        } else {
+            std::cerr << "bad argument: " << args.at(i) << '\n';
+            return 2;
+        }
+    }
+    std::cout << "id;description;runs;chosen_rate;learned_rate;avg_steps;avg_steps_to_choice;"
+                 "sent;lost;duplicated;unsafe_runs;first_violation;verdict;time_ms\n";
+    for (const auto& sc : all)
+        if (which == "all" || which == sc.id) series(sc, {.runs = runs, .seed0 = seed});
+    return 0;
+}
+
+}  // namespace
+
+int main(int argc, char** argv) {
     try {
-        // Фиксированное зерно - осознанное решение для воспроизводимости (S10).
-        constexpr unsigned kSeed = 42;
-        std::mt19937 rng(kSeed); // NOLINT(cert-msc32-c,cert-msc51-cpp,bugprone-random-generator-seed)
-        std::vector<Acceptor> as(3);
-        const auto r1 = propose(as, Ballot{1}, 10, rng, 0.2);
-        const auto r2 = propose(as, Ballot{2}, 20, rng, 0.2);
-        std::cout << (r1 ? *r1 : -1) << ' ' << (r2 ? *r2 : -1) << '\n';
-        return 0;
-    } catch (const std::exception& e) {                                    // S7
+        return runMain(argc, argv);
+    } catch (const std::exception& e) {
         std::ignore = std::fputs(e.what(), stderr);
         return 1;
     } catch (...) {

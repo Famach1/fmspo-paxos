@@ -1,0 +1,236 @@
+4844 warnings generated.
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\main.cpp:57:33: warning: 2 adjacent parameters of 'series' of convertible types are easily swapped by mistake [bugprone-easily-swappable-parameters]
+   57 | void series(const Scenario& sc, int runs, unsigned seed0) {
+      |                                 ^~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\main.cpp:57:37: note: the first parameter in the range is 'runs'
+   57 | void series(const Scenario& sc, int runs, unsigned seed0) {
+      |                                     ^~~~
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\main.cpp:57:52: note: the last parameter in the range is 'seed0'
+   57 | void series(const Scenario& sc, int runs, unsigned seed0) {
+      |                                                    ^~~~~
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\main.cpp:57:43: note: 'int' and 'unsigned int' may be implicitly converted
+   57 | void series(const Scenario& sc, int runs, unsigned seed0) {
+      |                                           ^
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\main.cpp:82:44: warning: narrowing conversion from 'unsigned int' to signed type 'long' is implementation-defined [bugprone-narrowing-conversions,cppcoreguidelines-narrowing-conversions]
+   82 |             if (firstBad < 0) { firstBad = seed; firstMsg = r.violations.front(); }
+      |                                            ^
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\main.cpp:101:46: warning: do not use pointer arithmetic [cppcoreguidelines-pro-bounds-pointer-arithmetic]
+  101 |     const std::vector<std::string> args(argv + 1, argv + argc);
+      |                                              ^
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\main.cpp:101:56: warning: do not use pointer arithmetic [cppcoreguidelines-pro-bounds-pointer-arithmetic]
+  101 |     const std::vector<std::string> args(argv + 1, argv + argc);
+      |                                                        ^
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\main.cpp:107:17: warning: possibly unsafe 'operator[]', consider bounds-safe alternatives [cppcoreguidelines-pro-bounds-avoid-unchecked-container-access]
+  107 |         if (args[i] == "--scenario" && i + 1 < args.size()) {
+      |                 ^~~
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\main.cpp:108:25: warning: possibly unsafe 'operator[]', consider bounds-safe alternatives [cppcoreguidelines-pro-bounds-avoid-unchecked-container-access]
+  108 |             which = args[++i];
+      |                         ^~~~~
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\main.cpp:109:24: warning: possibly unsafe 'operator[]', consider bounds-safe alternatives [cppcoreguidelines-pro-bounds-avoid-unchecked-container-access]
+  109 |         } else if (args[i] == "--runs" && i + 1 < args.size()) {
+      |                        ^~~
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\main.cpp:110:34: warning: possibly unsafe 'operator[]', consider bounds-safe alternatives [cppcoreguidelines-pro-bounds-avoid-unchecked-container-access]
+  110 |             runs = std::stoi(args[++i]);
+      |                                  ^~~~~
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\main.cpp:111:24: warning: possibly unsafe 'operator[]', consider bounds-safe alternatives [cppcoreguidelines-pro-bounds-avoid-unchecked-container-access]
+  111 |         } else if (args[i] == "--seed" && i + 1 < args.size()) {
+      |                        ^~~
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\main.cpp:112:57: warning: possibly unsafe 'operator[]', consider bounds-safe alternatives [cppcoreguidelines-pro-bounds-avoid-unchecked-container-access]
+  112 |             seed = static_cast<unsigned>(std::stoul(args[++i]));
+      |                                                         ^~~~~
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\main.cpp:113:24: warning: possibly unsafe 'operator[]', consider bounds-safe alternatives [cppcoreguidelines-pro-bounds-avoid-unchecked-container-access]
+  113 |         } else if (args[i] == "--trace" && i + 3 < args.size()) {
+      |                        ^~~
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\main.cpp:114:48: warning: possibly unsafe 'operator[]', consider bounds-safe alternatives [cppcoreguidelines-pro-bounds-avoid-unchecked-container-access]
+  114 |             const Scenario* sc = find(all, args[i + 1]);
+      |                                                ^~~~~~~
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\main.cpp:116:35: warning: possibly unsafe 'operator[]', consider bounds-safe alternatives [cppcoreguidelines-pro-bounds-avoid-unchecked-container-access]
+  116 |             std::ofstream out(args[i + 3]);
+      |                                   ^~~~~~~
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\main.cpp:117:77: warning: possibly unsafe 'operator[]', consider bounds-safe alternatives [cppcoreguidelines-pro-bounds-avoid-unchecked-container-access]
+  117 |             paxos::Simulation sim(*sc, static_cast<unsigned>(std::stoul(args[i + 2])), &out);
+      |                                                                             ^~~~~~~
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\main.cpp:123:50: warning: possibly unsafe 'operator[]', consider bounds-safe alternatives [cppcoreguidelines-pro-bounds-avoid-unchecked-container-access]
+  123 |             std::cerr << "bad argument: " << args[i] << '\n';
+      |                                                  ^~~
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\paxos.hpp:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\paxos.hpp:64:7: warning: an exception may be thrown in function 'Proposer' which should not throw exceptions [bugprone-exception-escape]
+   64 | class Proposer {
+      |       ^
+C:\Program Files\Microsoft Visual Studio\18\Insiders\VC\Tools\MSVC\14.51.36231\include\xmemory:108:5: note: frame #0: unhandled exception of type 'bad_array_new_length' may be thrown in function '_Throw_bad_array_new_length' here
+  108 |     _THROW(bad_array_new_length{});
+      |     ^
+C:\Program Files\Microsoft Visual Studio\18\Insiders\VC\Tools\MSVC\14.51.36231\include\yvals.h:484:21: note: expanded from macro '_THROW'
+  484 | #define _THROW(...) throw(__VA_ARGS__)
+      |                     ^
+C:\Program Files\Microsoft Visual Studio\18\Insiders\VC\Tools\MSVC\14.51.36231\include\xmemory:118:13: note: frame #1: function '_Get_size_of_n<32ULL>' calls function '_Throw_bad_array_new_length' here
+  118 |             _Throw_bad_array_new_length(); // multiply overflow
+      |             ^
+C:\Program Files\Microsoft Visual Studio\18\Insiders\VC\Tools\MSVC\14.51.36231\include\xmemory:994:68: note: frame #2: function 'allocate' calls function '_Get_size_of_n<32ULL>' here
+  994 |         return static_cast<_Ty*>(_STD _Allocate<_New_alignof<_Ty>>(_Get_size_of_n<sizeof(_Ty)>(_Count)));
+      |                                                                    ^
+C:\Program Files\Microsoft Visual Studio\18\Insiders\VC\Tools\MSVC\14.51.36231\include\xtree:356:29: note: frame #3: function '_Buyheadnode<std::allocator<std::_Tree_node<int, void *>>>' calls function 'allocate' here
+  356 |         const auto _Pnode = _Al.allocate(1);
+      |                             ^
+C:\Program Files\Microsoft Visual Studio\18\Insiders\VC\Tools\MSVC\14.51.36231\include\xtree:1968:27: note: frame #4: function '_Alloc_sentinel_and_proxy' calls function '_Buyheadnode<std::allocator<std::_Tree_node<int, void *>>>' here
+ 1968 |         _Scary->_Myhead = _Node::_Buyheadnode(_Getal());
+      |                           ^
+C:\Program Files\Microsoft Visual Studio\18\Insiders\VC\Tools\MSVC\14.51.36231\include\xtree:940:9: note: frame #5: function '_Tree' calls function '_Alloc_sentinel_and_proxy' here
+  940 |         _Alloc_sentinel_and_proxy();
+      |         ^
+C:\Program Files\Microsoft Visual Studio\18\Insiders\VC\Tools\MSVC\14.51.36231\include\set:142:25: note: frame #6: function 'set' calls function '_Tree' here
+  142 |     set(set&& _Right) : _Mybase(_STD move(_Right)) {}
+      |                         ^
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\paxos.hpp:64:7: note: frame #7: function 'Proposer' calls function 'set' here
+   64 | class Proposer {
+      |       ^
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\paxos.hpp:66:5: warning: an exception may be thrown in function 'Proposer' which should not throw exceptions [bugprone-exception-escape]
+   66 |     Proposer(int id, int nProposers, int myValue, int maxRounds, Mutations m) noexcept
+      |     ^
+C:\Program Files\Microsoft Visual Studio\18\Insiders\VC\Tools\MSVC\14.51.36231\include\xmemory:108:5: note: frame #0: unhandled exception of type 'bad_array_new_length' may be thrown in function '_Throw_bad_array_new_length' here
+  108 |     _THROW(bad_array_new_length{});
+      |     ^
+C:\Program Files\Microsoft Visual Studio\18\Insiders\VC\Tools\MSVC\14.51.36231\include\yvals.h:484:21: note: expanded from macro '_THROW'
+  484 | #define _THROW(...) throw(__VA_ARGS__)
+      |                     ^
+C:\Program Files\Microsoft Visual Studio\18\Insiders\VC\Tools\MSVC\14.51.36231\include\xmemory:118:13: note: frame #1: function '_Get_size_of_n<32ULL>' calls function '_Throw_bad_array_new_length' here
+  118 |             _Throw_bad_array_new_length(); // multiply overflow
+      |             ^
+C:\Program Files\Microsoft Visual Studio\18\Insiders\VC\Tools\MSVC\14.51.36231\include\xmemory:994:68: note: frame #2: function 'allocate' calls function '_Get_size_of_n<32ULL>' here
+  994 |         return static_cast<_Ty*>(_STD _Allocate<_New_alignof<_Ty>>(_Get_size_of_n<sizeof(_Ty)>(_Count)));
+      |                                                                    ^
+C:\Program Files\Microsoft Visual Studio\18\Insiders\VC\Tools\MSVC\14.51.36231\include\xtree:356:29: note: frame #3: function '_Buyheadnode<std::allocator<std::_Tree_node<int, void *>>>' calls function 'allocate' here
+  356 |         const auto _Pnode = _Al.allocate(1);
+      |                             ^
+C:\Program Files\Microsoft Visual Studio\18\Insiders\VC\Tools\MSVC\14.51.36231\include\xtree:1968:27: note: frame #4: function '_Alloc_sentinel_and_proxy' calls function '_Buyheadnode<std::allocator<std::_Tree_node<int, void *>>>' here
+ 1968 |         _Scary->_Myhead = _Node::_Buyheadnode(_Getal());
+      |                           ^
+C:\Program Files\Microsoft Visual Studio\18\Insiders\VC\Tools\MSVC\14.51.36231\include\xtree:916:9: note: frame #5: function '_Tree' calls function '_Alloc_sentinel_and_proxy' here
+  916 |         _Alloc_sentinel_and_proxy();
+      |         ^
+C:\Program Files\Microsoft Visual Studio\18\Insiders\VC\Tools\MSVC\14.51.36231\include\set:83:13: note: frame #6: function 'set' calls function '_Tree' here
+   83 |     set() : _Mybase(key_compare()) {}
+      |             ^
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\paxos.hpp:66:5: note: frame #7: function 'Proposer' calls function 'set' here
+   66 |     Proposer(int id, int nProposers, int myValue, int maxRounds, Mutations m) noexcept
+      |     ^
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\paxos.hpp:66:14: warning: 4 adjacent parameters of 'Proposer' of similar type ('int') are easily swapped by mistake [bugprone-easily-swappable-parameters]
+   66 |     Proposer(int id, int nProposers, int myValue, int maxRounds, Mutations m) noexcept
+      |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\paxos.hpp:66:18: note: the first parameter in the range is 'id'
+   66 |     Proposer(int id, int nProposers, int myValue, int maxRounds, Mutations m) noexcept
+      |                  ^~
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\paxos.hpp:66:55: note: the last parameter in the range is 'maxRounds'
+   66 |     Proposer(int id, int nProposers, int myValue, int maxRounds, Mutations m) noexcept
+      |                                                       ^~~~~~~~~
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\simulation.hpp:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\simulation.hpp:46:13: warning: 2 adjacent parameters of 'Network' of similar type ('double') are easily swapped by mistake [bugprone-easily-swappable-parameters]
+   46 |     Network(double loss, double dup) : drop_(loss), dupl_(dup) {}
+      |             ^~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\simulation.hpp:46:20: note: the first parameter in the range is 'loss'
+   46 |     Network(double loss, double dup) : drop_(loss), dupl_(dup) {}
+      |                    ^~~~
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\simulation.hpp:46:33: note: the last parameter in the range is 'dup'
+   46 |     Network(double loss, double dup) : drop_(loss), dupl_(dup) {}
+      |                                 ^~~
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\simulation.hpp:58:30: warning: possibly unsafe 'operator[]', consider bounds-safe alternatives [cppcoreguidelines-pro-bounds-avoid-unchecked-container-access]
+   58 |         Message m = inFlight_[i];
+      |                              ^~~
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\simulation.hpp:59:18: warning: possibly unsafe 'operator[]', consider bounds-safe alternatives [cppcoreguidelines-pro-bounds-avoid-unchecked-container-access]
+   59 |         inFlight_[i] = inFlight_.back();
+      |                  ^~~
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\simulation.hpp:64:17: warning: member variable 'sent' has public visibility [cppcoreguidelines-non-private-member-variables-in-classes,misc-non-private-member-variables-in-classes]
+   64 |     std::size_t sent = 0;
+      |                 ^
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\simulation.hpp:65:17: warning: member variable 'lost' has public visibility [cppcoreguidelines-non-private-member-variables-in-classes,misc-non-private-member-variables-in-classes]
+   65 |     std::size_t lost = 0;
+      |                 ^
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\simulation.hpp:66:17: warning: member variable 'duplicated' has public visibility [cppcoreguidelines-non-private-member-variables-in-classes,misc-non-private-member-variables-in-classes]
+   66 |     std::size_t duplicated = 0;
+      |                 ^
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\simulation.hpp:90:45: warning: 2 adjacent parameters of 'onAccepted' of convertible types are easily swapped by mistake [bugprone-easily-swappable-parameters]
+   90 |     void onAccepted(int acceptor, Ballot b, int v, long step) {
+      |                                             ^~~~~~~~~~~~~~~~
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\simulation.hpp:90:49: note: the first parameter in the range is 'v'
+   90 |     void onAccepted(int acceptor, Ballot b, int v, long step) {
+      |                                                 ^
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\simulation.hpp:90:57: note: the last parameter in the range is 'step'
+   90 |     void onAccepted(int acceptor, Ballot b, int v, long step) {
+      |                                                         ^~~~
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\simulation.hpp:90:52: note: 'int' and 'long' may be implicitly converted
+   90 |     void onAccepted(int acceptor, Ballot b, int v, long step) {
+      |                                                    ^
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\simulation.hpp:95:27: warning: use 'contains' to check for membership [readability-container-contains]
+   95 |             if (proposed_.count(v) == 0) fail(step, "P4", "value not proposed");      // Validity
+      |                           ^~~~~ ~~~~~~~
+      |                 !         contains v)
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\simulation.hpp:127:8: warning: an exception may be thrown in function 'Scenario' which should not throw exceptions [bugprone-exception-escape]
+  127 | struct Scenario {
+      |        ^
+C:\Program Files\Microsoft Visual Studio\18\Insiders\VC\Tools\MSVC\14.51.36231\include\xmemory:108:5: note: frame #0: unhandled exception of type 'bad_array_new_length' may be thrown in function '_Throw_bad_array_new_length' here
+  108 |     _THROW(bad_array_new_length{});
+      |     ^
+C:\Program Files\Microsoft Visual Studio\18\Insiders\VC\Tools\MSVC\14.51.36231\include\yvals.h:484:21: note: expanded from macro '_THROW'
+  484 | #define _THROW(...) throw(__VA_ARGS__)
+      |                     ^
+C:\Program Files\Microsoft Visual Studio\18\Insiders\VC\Tools\MSVC\14.51.36231\include\xmemory:118:13: note: frame #1: function '_Get_size_of_n<32ULL>' calls function '_Throw_bad_array_new_length' here
+  118 |             _Throw_bad_array_new_length(); // multiply overflow
+      |             ^
+C:\Program Files\Microsoft Visual Studio\18\Insiders\VC\Tools\MSVC\14.51.36231\include\xmemory:994:68: note: frame #2: function 'allocate' calls function '_Get_size_of_n<32ULL>' here
+  994 |         return static_cast<_Ty*>(_STD _Allocate<_New_alignof<_Ty>>(_Get_size_of_n<sizeof(_Ty)>(_Count)));
+      |                                                                    ^
+C:\Program Files\Microsoft Visual Studio\18\Insiders\VC\Tools\MSVC\14.51.36231\include\xtree:356:29: note: frame #3: function '_Buyheadnode<std::allocator<std::_Tree_node<int, void *>>>' calls function 'allocate' here
+  356 |         const auto _Pnode = _Al.allocate(1);
+      |                             ^
+C:\Program Files\Microsoft Visual Studio\18\Insiders\VC\Tools\MSVC\14.51.36231\include\xtree:1968:27: note: frame #4: function '_Alloc_sentinel_and_proxy' calls function '_Buyheadnode<std::allocator<std::_Tree_node<int, void *>>>' here
+ 1968 |         _Scary->_Myhead = _Node::_Buyheadnode(_Getal());
+      |                           ^
+C:\Program Files\Microsoft Visual Studio\18\Insiders\VC\Tools\MSVC\14.51.36231\include\xtree:940:9: note: frame #5: function '_Tree' calls function '_Alloc_sentinel_and_proxy' here
+  940 |         _Alloc_sentinel_and_proxy();
+      |         ^
+C:\Program Files\Microsoft Visual Studio\18\Insiders\VC\Tools\MSVC\14.51.36231\include\set:142:25: note: frame #6: function 'set' calls function '_Tree' here
+  142 |     set(set&& _Right) : _Mybase(_STD move(_Right)) {}
+      |                         ^
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\simulation.hpp:127:8: note: frame #7: function 'Scenario' calls function 'set' here
+  127 | struct Scenario {
+      |        ^
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\simulation.hpp:169:31: warning: possibly unsafe 'operator[]', consider bounds-safe alternatives [cppcoreguidelines-pro-bounds-avoid-unchecked-container-access]
+  169 |                 if (proposers_[i].canStart()) ready.push_back(i);
+      |                               ^~~
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\simulation.hpp:175:33: warning: possibly unsafe 'operator[]', consider bounds-safe alternatives [cppcoreguidelines-pro-bounds-avoid-unchecked-container-access]
+  175 |                 start(proposers_[ready[pick(rng_)]]);
+      |                                 ^~~~~~~~~~~~~~~~~~~
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\simulation.hpp:175:39: warning: possibly unsafe 'operator[]', consider bounds-safe alternatives [cppcoreguidelines-pro-bounds-avoid-unchecked-container-access]
+  175 |                 start(proposers_[ready[pick(rng_)]]);
+      |                                       ^~~~~~~~~~~~
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\simulation.hpp:182:67: warning: possibly unsafe 'operator[]', consider bounds-safe alternatives [cppcoreguidelines-pro-bounds-avoid-unchecked-container-access]
+  182 |                 mon_.checkAcceptor(static_cast<int>(a), acceptors_[a], step_);
+      |                                                                   ^~~
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\simulation.hpp:210:39: warning: use 'contains' to check for membership [readability-container-contains]
+  210 |         if (toAcceptor && sc_.crashed.count(m.to) != 0) { ++toCrashed_; log("DROP-CRASHED " + str(m)); return; }
+      |                                       ^~~~~ ~~~~~~~~~~
+      |                                       contains m.to)
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\simulation.hpp:219:42: warning: possibly unsafe 'operator[]', consider bounds-safe alternatives [cppcoreguidelines-pro-bounds-avoid-unchecked-container-access]
+  219 |                 const auto r = acceptors_[idx(m.to)].onPrepare(m.bal);
+      |                                          ^~~~~~~~~~~
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\simulation.hpp:224:37: warning: possibly unsafe 'operator[]', consider bounds-safe alternatives [cppcoreguidelines-pro-bounds-avoid-unchecked-container-access]
+  224 |                 auto& p = proposers_[idx(m.to)];
+      |                                     ^~~~~~~~~~~
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\simulation.hpp:235:31: warning: possibly unsafe 'operator[]', consider bounds-safe alternatives [cppcoreguidelines-pro-bounds-avoid-unchecked-container-access]
+  235 |                 if (acceptors_[idx(m.to)].onAccept(m.bal, m.value)) {
+      |                               ^~~~~~~~~~~
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\simulation.hpp:244:31: warning: possibly unsafe 'operator[]', consider bounds-safe alternatives [cppcoreguidelines-pro-bounds-avoid-unchecked-container-access]
+  244 |                 if (proposers_[idx(m.to)].onAccepted(m.from, m.bal, quorum_)) ev += " => LEARNED";
+      |                               ^~~~~~~~~~~
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\simulation.hpp:262:41: warning: possibly unsafe 'operator[]', consider bounds-safe alternatives [cppcoreguidelines-pro-bounds-avoid-unchecked-container-access]
+  262 |             const auto& acc = acceptors_[a];
+      |                                         ^~~
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\simulation.hpp:269:21: warning: member 'sc_' of type 'const Scenario &' is a reference [cppcoreguidelines-avoid-const-or-ref-data-members]
+  269 |     const Scenario& sc_;
+      |                     ^
+Suppressed 4800 warnings (4800 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
