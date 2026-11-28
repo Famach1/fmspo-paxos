@@ -1,0 +1,157 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://schemastore.azurewebsites.net/schemas/json/sarif-2.1.0-rtm.5.json",
+  "runs": [
+    {
+      "results": [
+        {
+          "ruleId": "C26440",
+          "message": {
+            "text": "Функция \"Acceptor::onPrepare\" может быть объявлена как \"noexcept\" (f.6)."
+          },
+          "analysisTarget": {
+            "index": 0
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0
+                },
+                "region": {
+                  "startLine": 13,
+                  "startColumn": 13
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Acceptor::onPrepare",
+                  "decoratedName": "?onPrepare@Acceptor@@QEAA?AUPromise@@H@Z",
+                  "kind": "function"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "C26440",
+          "message": {
+            "text": "Функция \"Acceptor::onAccept\" может быть объявлена как \"noexcept\" (f.6)."
+          },
+          "analysisTarget": {
+            "index": 0
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0
+                },
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 10
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Acceptor::onAccept",
+                  "decoratedName": "?onAccept@Acceptor@@QEAA_NHH@Z",
+                  "kind": "function"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "C26496",
+          "message": {
+            "text": "Переменная \"quorum\" не изменяется после создания, пометьте ее как const (con.4)."
+          },
+          "analysisTarget": {
+            "index": 0
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0
+                },
+                "region": {
+                  "startLine": 26,
+                  "startColumn": 9,
+                  "endLine": 26,
+                  "endColumn": 52
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "propose",
+                  "decoratedName": "?propose@@YA?AV?$optional@H@std@@AEAV?$vector@VAcceptor@@V?$allocator@VAcceptor@@@std@@@2@HHAEAV?$mersenne_twister_engine@I$0CA@$0CHA@$0BIN@$0BP@$0JJAILANP@$0L@$0PPPPPPPP@$06$0JNCMFGIA@$0P@$0OPMGAAAA@$0BC@$0GMAHIJGF@@2@N@Z",
+                  "kind": "function"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "C26472",
+          "message": {
+            "text": "Не используйте static_cast для арифметических преобразований. Используйте скобки инициализации, gsl::narrow_cast или gsl::narrow (type.1)."
+          },
+          "analysisTarget": {
+            "index": 0
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0
+                },
+                "region": {
+                  "startLine": 26,
+                  "startColumn": 18,
+                  "endLine": 26,
+                  "endColumn": 42
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "propose",
+                  "decoratedName": "?propose@@YA?AV?$optional@H@std@@AEAV?$vector@VAcceptor@@V?$allocator@VAcceptor@@@std@@@2@HHAEAV?$mersenne_twister_engine@I$0CA@$0CHA@$0BIN@$0BP@$0JJAILANP@$0L@$0PPPPPPPP@$06$0JNCMFGIA@$0P@$0OPMGAAAA@$0BC@$0GMAHIJGF@@2@N@Z",
+                  "kind": "function"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "tool": {
+        "driver": {
+          "name": "PREfast",
+          "fullName": "MSVC Code Analysis",
+          "version": "14.51.36260.0",
+          "informationUri": "https://aka.ms/cpp/ca"
+        }
+      },
+      "invocations": [
+        {
+          "executionSuccessful": true
+        }
+      ],
+      "artifacts": [
+        {
+          "location": {
+            "uri": "file:///c:/users/ilay-/appdata/local/claude-data/claude_pzs8sxrjxfjjc/scratch-workspaces/37998be9-503a-4b6f-b94a-fb2e87fd2d30/835a5141-bce3-46a0-8eb2-4cc11d5cd7ce/scratch-2026-11-28-d8230e/paxos/src/main.cpp"
+          },
+          "roles": [
+            "analysisTarget",
+            "resultFile"
+          ],
+          "hashes": {
+            "sha-256": "aace444996a14cbe26dd7fd8cc307201ad1c80632c9f85ab051d356c4c1a5a9a"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+4788 warnings generated.
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\main.cpp:7:8: warning: constructor does not initialize these fields: ok [cppcoreguidelines-pro-type-member-init]
+    7 | struct Promise  { bool ok; std::optional<Accepted> accepted; };
+      |        ^                 
+      |                          {}
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\main.cpp:23:55: warning: 2 adjacent parameters of 'propose' of similar type ('int') are easily swapped by mistake [bugprone-easily-swappable-parameters]
+   23 | std::optional<int> propose(std::vector<Acceptor>& as, int n, int myValue,
+      |                                                       ^~~~~~~~~~~~~~~~~~
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\main.cpp:23:59: note: the first parameter in the range is 'n'
+   23 | std::optional<int> propose(std::vector<Acceptor>& as, int n, int myValue,
+      |                                                           ^
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\main.cpp:23:66: note: the last parameter in the range is 'myValue'
+   23 | std::optional<int> propose(std::vector<Acceptor>& as, int n, int myValue,
+      |                                                                  ^~~~~~~
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\main.cpp:26:5: warning: multiple declarations in a single statement reduces readability [readability-isolate-declaration]
+   26 |     int quorum = static_cast<int>(as.size()) / 2 + 1, promises = 0;
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\main.cpp:26:5: warning: variable 'quorum' of type 'int' can be declared 'const' [misc-const-correctness]
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\main.cpp:26:18: warning: '/' has higher precedence than '+'; add parentheses to explicitly specify the order of operations [readability-math-missing-parentheses]
+note: this fix will not be applied because it overlaps with another fix
+   26 |     int quorum = static_cast<int>(as.size()) / 2 + 1, promises = 0;
+      |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\main.cpp:43:5: warning: an exception may be thrown in function 'main' which should not throw exceptions [bugprone-exception-escape]
+   43 | int main() {
+      |     ^
+C:\Program Files\Microsoft Visual Studio\18\Insiders\VC\Tools\MSVC\14.51.36231\include\xiosbase:163:13: note: frame #0: unhandled exception of type 'failure' may be thrown in function 'clear' here
+  163 |             _THROW(failure(_Msg));
+      |             ^
+C:\Program Files\Microsoft Visual Studio\18\Insiders\VC\Tools\MSVC\14.51.36231\include\yvals.h:484:21: note: expanded from macro '_THROW'
+  484 | #define _THROW(...) throw(__VA_ARGS__)
+      |                     ^
+C:\Program Files\Microsoft Visual Studio\18\Insiders\VC\Tools\MSVC\14.51.36231\include\ios:40:9: note: frame #1: function 'clear' calls function 'clear' here
+   40 |         ios_base::clear(_State | (_Mystrbuf ? ios_base::goodbit : ios_base::badbit), _Reraise);
+      |         ^
+C:\Program Files\Microsoft Visual Studio\18\Insiders\VC\Tools\MSVC\14.51.36231\include\ios:51:9: note: frame #2: function 'setstate' calls function 'clear' here
+   51 |         clear(rdstate() | _State, _Reraise);
+      |         ^
+C:\Program Files\Microsoft Visual Studio\18\Insiders\VC\Tools\MSVC\14.51.36231\include\__msvc_ostream.hpp:569:17: note: frame #3: function 'flush' calls function 'setstate' here
+  569 |                 _CATCH_IO_END
+      |                 ^
+C:\Program Files\Microsoft Visual Studio\18\Insiders\VC\Tools\MSVC\14.51.36231\include\iosfwd:30:9: note: expanded from macro '_CATCH_IO_END'
+   30 |         _Myios::setstate(ios_base::badbit, true); /* set badbit and rethrow */ \
+      |         ^
+C:\Program Files\Microsoft Visual Studio\18\Insiders\VC\Tools\MSVC\14.51.36231\include\__msvc_ostream.hpp:102:13: note: frame #4: function 'sentry' calls function 'flush' here
+  102 |             _Tied->flush();
+      |             ^
+C:\Program Files\Microsoft Visual Studio\18\Insiders\VC\Tools\MSVC\14.51.36231\include\__msvc_ostream.hpp:275:22: note: frame #5: function 'operator<<' calls function 'sentry' here
+  275 |         const sentry _Ok(*this);
+      |                      ^
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\main.cpp:48:15: note: frame #6: function 'main' calls function 'operator<<' here
+   48 |     std::cout << (r1 ? *r1 : -1) << ' ' << (r2 ? *r2 : -1) << '\n';
+      |               ^
+C:\Users\Ilay-\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\37998be9-503a-4b6f-b94a-fb2e87fd2d30\835a5141-bce3-46a0-8eb2-4cc11d5cd7ce\scratch-2026-11-28-d8230e\paxos\src\main.cpp:44:18: warning: random number generator seeded with a constant value will generate a predictable sequence of values [bugprone-random-generator-seed,cert-msc32-c,cert-msc51-cpp]
+   44 |     std::mt19937 rng(42);
+      |                  ^
+Suppressed 4779 warnings (4779 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
