@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ЛР № 2: набор правил MSVC Code Analysis для прототипа Paxos.
+     Корректность (C6xxx) + C++ Core Guidelines (C26xxx). -->
+<RuleSet Name="Paxos LR2" Description="Correctness + C++ Core Check" ToolsVersion="17.0">
+  <Include Path="NativeRecommendedRules.ruleset" Action="Default" />
+  <Include Path="CppCoreCheckRules.ruleset" Action="Default" />
+  <Include Path="ConcurrencyCheckRules.ruleset" Action="Default" />
+</RuleSet>
